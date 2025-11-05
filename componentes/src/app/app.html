@@ -1,0 +1,25 @@
+<div class="container">
+  <h1>Conteo regresivo + Barra de progreso</h1>
+
+  <div class="card controls-card">
+    <div class="controls">
+      <div class="ctrl">
+        <label for="tiempo">Tiempo inicial:</label>
+        <input id="tiempo" type="number" [(ngModel)]="tiempoInicial" min="1">
+      </div>
+      <div class="ctrl buttons">
+        <button class="btn btn-primary" (click)="iniciar()">Iniciar</button>
+        <button class="btn btn-ghost" (click)="togglePausa()">{{ pausado ? 'Seguir' : 'Pausar' }}</button>
+        <button class="btn btn-danger" (click)="reiniciar()">Reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card countdown-card">
+    <div class="countdown"><h2>{{ cd?.counter ?? tiempoInicial }}</h2></div>
+  </div>
+
+  <div class="card bar-card">
+    <app-progress-bar [progress]="progreso"></app-progress-bar>
+  </div>
+</div>
